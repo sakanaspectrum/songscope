@@ -1,0 +1,16 @@
+{
+  "model": "EffnetDiscogs / Discogs400",
+  "attribution": "Music Technology Group, Universitat Pompeu Fabra (MTG/UPF)",
+  "file": "effnetdiscogs-bsdynamic-1.onnx",
+  "source": "https://raw.githubusercontent.com/MTG/essentia-models/c298db07de13e79d9b1ab892b074ccad4cc10c20/effnetdiscogs/effnetdiscogs-bsdynamic-1.onnx",
+  "sha256": "a280825b334797cf677939db8cd5762c0392aedd0ca6415dbc1cd083f045e43c",
+  "size_bytes": 18027718,
+  "labels_source": "https://github.com/MTG/essentia-replicate-demos/blob/7575461a67008362d24996dcddfed7da45823a29/effnet-discogs/labels.py",
+  "labels_file": "discogs400-labels.json",
+  "labels_sha256": "de95fa45a241565916f2160749ce32a08a11529c78d88bff62f68732678ef629",
+  "license": "CC BY-NC-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "license_evidence": "https://github.com/MTG/essentia/blob/df27f949d7827a43b4afc216fd5c788454b0f8a4/doc/sphinxdoc/licensing_information.rst#L18-L22",
+  "license_notice": "采用官方对 Essentia 模型的通用许可声明，未取得此 ONNX 专属许可文件。仅用于非商业研究与原型验证；商用应向权利人取得授权。分发须保留署名、许可链接与修改说明。",
+  "modifications": "ONNX 权重未修改；标签从官方 Python 列表静态提取为 JSON。前处理用 NumPy/librosa 移植，尚未与 Essentia 原实现逐数值回归；标签索引未逐类独立验证。"
+}

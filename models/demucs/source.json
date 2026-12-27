@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "status": "installed_and_gpu_inference_verified",
+  "scope": {
+    "python_environment": ".venv-separation",
+    "python": "3.10.9",
+    "python_origin": "Existing CPython installation selected by uv; no Python download was required.",
+    "uv_version": "0.12.17",
+    "untouched": [".venv-runtime", "artifacts/archive", "application and worker code"],
+    "requirements": "requirements-separation.txt"
+  },
+  "installation": {
+    "initial_commands": [
+      "uv venv --python 3.10 --no-project .venv-separation",
+      "uv pip install --python .venv-separation/Scripts/python.exe --index-url https://download.pytorch.org/whl/cu128 torch==2.7.1 torchaudio==2.7.1",
+      "uv pip install --python .venv-separation/Scripts/python.exe --index-url https://pypi.org/simple --no-deps demucs==4.0.1",
+      "uv pip install --python .venv-separation/Scripts/python.exe --index-url https://pypi.org/simple dora-search==0.1.12 einops==0.8.1 julius==0.2.7 lameenc==1.8.1 openunmix==1.3.0 pyyaml==6.0.2 tqdm==4.67.1 soundfile==0.13.1 numpy==1.26.4 imageio-ffmpeg==0.6.0"
+    ],
+    "reproduce_command": "uv pip install --python .venv-separation/Scripts/python.exe --no-deps --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match -r requirements-separation.txt",
+    "build_method": "uv isolated builds for PyPI source distributions demucs, dora-search and julius; no changes to upstream package code or installed metadata.",
+    "dependency_check": "uv pip check: Checked 28 packages; All installed packages are compatible.",
+    "initial_cuda_index_transitives": ["filelock", "fsspec", "jinja2", "markupsafe", "mpmath", "networkx", "sympy", "typing-extensions"],
+    "source_hash_note": "CUDA package hashes are published by the official PyTorch index. Other package entries identify exact compatible reproducible artifacts and published SHA256 from official PyPI JSON metadata; initial CUDA transitive dependencies were installed through the PyTorch index. These published hashes are not represented as hashes independently recomputed from installed files. Model hashes below were independently computed locally."
+  },
+  "official_repository": {
+    "url": "https://github.com/facebookresearch/demucs",
+    "commit": "e976d93ecc3865e5757426930257e200846a520a",
+    "pretrained_source": "https://raw.githubusercontent.com/facebookresearch/demucs/e976d93ecc3865e5757426930257e200846a520a/demucs/pretrained.py",
+    "remote_manifest": "https://raw.githubusercontent.com/facebookresearch/demucs/e976d93ecc3865e5757426930257e200846a520a/demucs/remote/files.txt"
+  },
+  "model": {
+    "name": "htdemucs",
+    "sources": ["drums", "bass", "other", "vocals"],
+    "sample_rate": 44100,
+    "audio_channels": 2,
+    "default_segment_seconds": 7.8,
+    "weights": {
+      "filename": "955717e8-8726e21a.th",
+      "url": "https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/955717e8-8726e21a.th",
+      "size_bytes": 84141911,
+      "published_sha256_prefix": "8726e21a",
+      "local_sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+      "published_prefix_verified_before_loading": true,
+      "static_pickle_globals": ["_codecs.encode", "collections.OrderedDict", "demucs.htdemucs.HTDemucs", "fractions.Fraction", "numpy.dtype", "numpy.core.multiarray.scalar", "torch.HalfStorage", "torch._utils._rebuild_tensor_v2"]
+    },
+    "bag": {
+      "filename": "htdemucs.yaml",
+      "url": "https://raw.githubusercontent.com/facebookresearch/demucs/e976d93ecc3865e5757426930257e200846a520a/demucs/remote/htdemucs.yaml",
+      "size_bytes": 21,
+      "local_sha256": "239c445d0b14454d541ad8bd9bb271c9e536d267e8a4625208744cbb2e7bb66c"
+    }
+  },
+  "package_sources": [
+    {"name":"torch","version":"2.7.1+cu128","url":"https://download-r2.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp310-cp310-win_amd64.whl","published_sha256":"5174f02de8ca14df87c8e333c4c39cf3ce93a323c9d470d690301d110a053b3c"},
+    {"name":"torchaudio","version":"2.7.1+cu128","url":"https://download-r2.pytorch.org/whl/cu128/torchaudio-2.7.1%2Bcu128-cp310-cp310-win_amd64.whl","published_sha256":"b1e56a999a06a5deaebfb991dc676aaa60d98139907d99badbc6dca6456637ee"},
+    {"name":"cffi","version":"2.1.1","url":"https://files.pythonhosted.org/packages/ba/0b/644a2ec1a4eaba49c2939410bb1eb1d25b09d6d0582f5d2f95c537043725/cffi-2.1.1-cp310-cp310-win_amd64.whl","published_sha256":"a48d62ab9d6f4f98c983223a547af44be6ca3691074c31cecced6facd3ba2dc1"},
+    {"name":"cloudpickle","version":"3.1.3","url":"https://files.pythonhosted.org/packages/a4/42/3b121b42b114919ffc6195a81c1c7065a465f62f46477fbdb87a07699e51/cloudpickle-3.1.3-py3-none-any.whl","published_sha256":"1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb"},
+    {"name":"colorama","version":"0.4.6","url":"https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl","published_sha256":"4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"},
+    {"name":"demucs","version":"4.0.1","url":"https://files.pythonhosted.org/packages/87/38/55f835ebd9f443465087a6954ede19d4a41aebdf5e28567e89b99d6d2f57/demucs-4.0.1.tar.gz","published_sha256":"e45a5a788bae79767c37bbf6e69aae03862ddcca05550fb79b926346a177d713"},
+    {"name":"dora-search","version":"0.1.12","url":"https://files.pythonhosted.org/packages/d5/9d/9a13947db237375486c0690f4741dd2b7e1eee20e0ffcb55dbd1b21cc600/dora_search-0.1.12.tar.gz","published_sha256":"2956fd2c4c7e4b9a4830e83f0d4cf961be45cfba1a2f0570281e91d15ac516fb"},
+    {"name":"einops","version":"0.8.1","url":"https://files.pythonhosted.org/packages/87/62/9773de14fe6c45c23649e98b83231fffd7b9892b6cf863251dc2afa73643/einops-0.8.1-py3-none-any.whl","published_sha256":"919387eb55330f5757c6bea9165c5ff5cfe63a642682ea788a6d472576d81737"},
+    {"name":"filelock","version":"4.1.0","url":"https://files.pythonhosted.org/packages/ee/86/032133892a5de43b5a98200b01aadcad68cc255e274a762f08b8a76d2912/filelock-4.1.0-py3-none-any.whl","published_sha256":"2ce9818e3e2d8f284c1a964414447ef148d42a5fd5e2a477a7118e574b293ec1"},
+    {"name":"fsspec","version":"2026.9.0","url":"https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl","published_sha256":"8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"},
+    {"name":"jinja2","version":"3.1.6","url":"https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl","published_sha256":"85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"},
+    {"name":"julius","version":"0.2.7","url":"https://files.pythonhosted.org/packages/a1/19/c9e1596b5572c786b93428d0904280e964c930fae7e6c9368ed9e1b63922/julius-0.2.7.tar.gz","published_sha256":"3c0f5f5306d7d6016fcc95196b274cae6f07e2c9596eed314e4e7641554fbb08"},
+    {"name":"lameenc","version":"1.8.1","url":"https://files.pythonhosted.org/packages/99/1b/7902f1ae7b84028b02bf4128fad9134a55e316efb1bdfc50c798b0b2ecdd/lameenc-1.8.1-cp310-cp310-win_amd64.whl","published_sha256":"a875751e6b52db71ed248f34d4c447161519f4c463ab6b42a81b7eaecd5f37b1"},
+    {"name":"markupsafe","version":"3.0.3","url":"https://files.pythonhosted.org/packages/d6/25/55dc3ab959917602c96985cb1253efaa4ff42f71194bddeb61eb7278b8be/markupsafe-3.0.3-cp310-cp310-win_amd64.whl","published_sha256":"c4ffb7ebf07cfe8931028e3e4c85f0357459a3f9f9490886198848f4fa002ec8"},
+    {"name":"mpmath","version":"1.3.0","url":"https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl","published_sha256":"a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"},
+    {"name":"networkx","version":"3.4.2","url":"https://files.pythonhosted.org/packages/b9/54/dd730b32ea14ea797530a4479b2ed46a6fb250f682a9cfb997e968bf0261/networkx-3.4.2-py3-none-any.whl","published_sha256":"df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f"},
+    {"name":"numpy","version":"1.26.4","url":"https://files.pythonhosted.org/packages/19/77/538f202862b9183f54108557bfda67e17603fc560c384559e769321c9d92/numpy-1.26.4-cp310-cp310-win_amd64.whl","published_sha256":"b97fe8060236edf3662adfc2c633f56a08ae30560c56310562cb4f95500022d5"},
+    {"name":"omegaconf","version":"2.4.0","url":"https://files.pythonhosted.org/packages/4f/bd/0d9f8247b0819385213d09564eda5c52d3673313c2414d51f72883ec24cd/omegaconf-2.4.0-py3-none-any.whl","published_sha256":"f141a664c777582405e3cc6e0545ecc79429e79f844995b1a6e71c35946a025c"},
+    {"name":"openunmix","version":"1.3.0","url":"https://files.pythonhosted.org/packages/43/37/320afd9458abb186f09a5183f36e48829df7151821bf887f272a63b2584d/openunmix-1.3.0-py3-none-any.whl","published_sha256":"e893ae22c5b8001a6107022499c2587b70d5c2e4777cc7c9ed6272b68a69534e"},
+    {"name":"pycparser","version":"3.11","url":"https://files.pythonhosted.org/packages/90/11/0e6f11117525ff0eec40ebac3d313376f102df93ca44ad9e893ee85e4f89/pycparser-3.11-py3-none-any.whl","published_sha256":"51d5a8ba2be0bbe440b99d2112604c95bbbc3c2748a64260186c541e1729cd80"},
+    {"name":"pyyaml","version":"6.0.2","url":"https://files.pythonhosted.org/packages/b5/84/0fa4b06f6d6c958d207620fc60005e241ecedceee58931bb20138e1e5776/PyYAML-6.0.2-cp310-cp310-win_amd64.whl","published_sha256":"a4d3091415f010369ae4ed1fc6b79def9416358877534caf6a0fdd2146c87a3e"},
+    {"name":"retrying","version":"1.4.2","url":"https://files.pythonhosted.org/packages/67/f3/6cd296376653270ac1b423bb30bd70942d9916b6978c6f40472d6ac038e7/retrying-1.4.2-py3-none-any.whl","published_sha256":"bbc004aeb542a74f3569aeddf42a2516efefcdaff90df0eb38fbfbf19f179f59"},
+    {"name":"soundfile","version":"0.13.1","url":"https://files.pythonhosted.org/packages/14/e9/6b761de83277f2f02ded7e7ea6f07828ec78e4b229b80e4ca55dd205b9dc/soundfile-0.13.1-py2.py3-none-win_amd64.whl","published_sha256":"1e70a05a0626524a69e9f0f4dd2ec174b4e9567f4d8b6c11d38b5c289be36ee9"},
+    {"name":"submitit","version":"1.5.4","url":"https://files.pythonhosted.org/packages/ea/bb/711e1c2ebd18a21202c972dd5d5c8e09a921f2d3560e3a53d6350c808ab7/submitit-1.5.4-py3-none-any.whl","published_sha256":"c26f3a7c8d4150eaf70b1da71e2023e9e9936c93e8342ed7db910f29158561c5"},
+    {"name":"sympy","version":"1.14.0","url":"https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl","published_sha256":"e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"},
+    {"name":"tqdm","version":"4.67.1","url":"https://files.pythonhosted.org/packages/d0/30/dc54f88dd4a2b5dc8a0279bdd7270e735851848b762aeb1c1184ed1f6b14/tqdm-4.67.1-py3-none-any.whl","published_sha256":"26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2"},
+    {"name":"treetable","version":"0.2.6","url":"https://files.pythonhosted.org/packages/e4/16/dd00f9fc5b84cb3fb396d62245e11761accfd9d27fd56ce0024bdd38a0ae/treetable-0.2.6-py3-none-any.whl","published_sha256":"fa7dfa0297d2bbc5882191edd2e15f79a5e883e352f489e2acadb221db565adf"},
+    {"name":"typing-extensions","version":"4.16.0","url":"https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl","published_sha256":"481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"}
+  ],
+  "compatibility": {
+    "legacy_bound": "GitHub main requirements_minimal.txt declares torchaudio>=0.8,<2.1. Actual installed PyPI demucs==4.0.1 metadata declares torchaudio>=0.8 without the upper bound. --no-deps was used regardless, preserving the requested CUDA pair; uv pip check passes without metadata patches.",
+    "numpy_choice": "1.26.4 preserves the numpy.core checkpoint global and supports the tested restricted loading allowlist.",
+    "unnecessary_dependencies": "diffq and development/evaluation extras are not required by this unquantized htdemucs inference checkpoint.",
+    "safe_loading": "Keep torch.load default weights_only=True. Only allow the verified official checkpoint's HTDemucs, Fraction, numpy.dtype, numpy.core.multiarray.scalar and Float64DType within torch.serialization.safe_globals. No global disabling of safe loading and no unknown pickle were used."
+  },
+  "validation": {
+    "imports": ["torch", "torchaudio", "demucs"],
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "driver": "610.91",
+    "compute_capability": [12, 0],
+    "torch_cuda": "12.8",
+    "sm_120_in_compiled_arch_list": true,
+    "gpu_matrix_multiply": "passed and synchronized; 4x4 arange matrix multiplied by its transpose",
+    "get_model": "passed using local repo and restricted safe_globals",
+    "gpu_model_allocated_MiB": 171.0634765625,
+    "inference": {
+      "input": "Seeded random synthetic stereo audio, one second, 44100 Hz; not a musical quality assessment",
+      "parameters": {"device":"cuda","shifts":0,"split":true,"overlap":0.25},
+      "output_shape": [1, 4, 2, 44100],
+      "all_output_values_finite": true,
+      "elapsed_seconds": 9.051765600044746,
+      "peak_allocated_MiB": 541.2998046875,
+      "peak_reserved_MiB": 770.0,
+      "limitation": "Short smoke test only; full-length tracks and concurrent worker behavior were not benchmarked."
+    }
+  },
+  "installation_size": {
+    "environment_logical_bytes_measured": 5923396712,
+    "model_weights_bytes": 84141911,
+    "model_yaml_bytes": 21,
+    "note": "Environment is about 5.52 GiB; model weights are about 80.24 MiB. Sum of file lengths, not incremental physical disk allocation: uv may hardlink cached files. Excludes shared uv cache, existing base Python, and this source manifest; bytecode may change after later imports."
+  },
+  "verified_loading_example": "from pathlib import Path\nfrom fractions import Fraction\nimport hashlib\nimport numpy as np\nimport torch\nfrom demucs.htdemucs import HTDemucs\nfrom demucs.pretrained import get_model\nrepo = Path('models/demucs')\nweights = repo / '955717e8-8726e21a.th'\nif hashlib.sha256(weights.read_bytes()).hexdigest() != '8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4':\n    raise RuntimeError('Official model SHA256 mismatch')\nif hashlib.sha256((repo / 'htdemucs.yaml').read_bytes()).hexdigest() != '239c445d0b14454d541ad8bd9bb271c9e536d267e8a4625208744cbb2e7bb66c':\n    raise RuntimeError('Official model YAML SHA256 mismatch')\nwith torch.serialization.safe_globals([HTDemucs, Fraction, np.dtype, np.core.multiarray.scalar, type(np.dtype(np.float64))]):\n    model = get_model('htdemucs', repo=repo)\nmodel = model.to('cuda').eval()\n"
+}

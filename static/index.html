@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F5F7F8">
+  <meta name="referrer" content="same-origin">
+  <title>SongScope / 听见结构</title>
+  <link rel="icon" href="./songscope.ico" type="image/x-icon">
+  <link rel="stylesheet" href="./style.css?v=20261216b">
+  <script src="./theory.js?v=20261216b" defer></script>
+  <script src="./learning-lab.js?v=20261216b" defer></script>
+  <script src="./app.js?v=20261216b" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">跳到工作台</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./" aria-label="SongScope 听见结构 首页"><span class="brand-mark" aria-hidden="true">Ss<span></span></span><span class="brand-name">SongScope <span class="brand-divider">/</span> <span class="brand-cn">听见结构</span></span></a>
+    <span class="prototype-label">本机音乐学习工作台 <span class="version">学习试验版</span></span>
+  </div></header>
+  <main id="workspace" class="page" tabindex="-1">
+    <section class="page-heading" aria-labelledby="page-title">
+      <div><p class="eyebrow">LISTEN / COMPARE / UNDERSTAND</p><h1 id="page-title">从听见，到听懂</h1><p class="page-intro">选一个问题，带着线索回听。数值留作证据，解释留有余地。</p></div>
+      <div class="export-actions" role="group" aria-label="导出当前报告">
+        <button id="export-html" class="button button-secondary button-small" type="button" disabled>HTML 报告</button>
+        <button id="export-text" class="button button-quiet button-small" type="button" disabled>文字</button>
+        <button id="export-json" class="button button-quiet button-small" type="button" disabled>JSON ↓</button>
+      </div>
+    </section>
+    <p id="completion-overview" class="completion-overview">选择一个文件，先建立可回听的证据。</p>
+    <div class="workspace-tabs" role="tablist" aria-label="分析视图">
+      <button id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" data-view="overview">歌曲总览</button>
+      <button id="tab-study" type="button" role="tab" aria-selected="false" aria-controls="panel-study" tabindex="-1" data-view="study">听辨练习室</button>
+      <button id="tab-evidence" type="button" role="tab" aria-selected="false" aria-controls="panel-evidence" tabindex="-1" data-view="evidence">证据明细</button>
+    </div>
+    <div class="workspace-grid">
+      <div class="main-column">
+        <div id="panel-overview" class="view-panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+          <section class="card source-card" aria-labelledby="source-title">
+            <div class="section-heading"><h2 id="source-title" tabindex="-1">当前音频</h2><span id="source-badge" class="meta-label">等待音频</span></div>
+            <details id="source-picker" open><summary>选择或更换音频</summary>
+              <div id="drop-zone" class="drop-zone">
+                <div class="upload-copy"><h3>把一段声音，放在这里</h3><p id="file-rules">拖放或选择文件 · 最长 10 分钟 · 最大 64 MiB<br>MP3 / WAV / FLAC / OGG / M4A / AAC</p></div>
+                <button id="choose-file" class="button button-secondary" type="button">选择音乐文件 ＋</button>
+                <input id="file-input" class="visually-hidden" type="file" accept=".mp3,.wav,.flac,.ogg,.m4a,.aac" aria-label="选择音乐文件" aria-describedby="file-rules" tabindex="-1">
+              </div>
+              <div class="demo-row"><button id="demo-button" class="text-button" type="button">试用合成演示音频 ↗</button><span>只验证分析流程，不是歌曲。</span></div>
+            </details>
+            <div id="selected-file" class="selected-file" hidden><div class="file-monogram" aria-hidden="true">AU</div><div class="file-copy"><strong id="file-name"></strong><span id="file-meta"></span></div><button id="clear-file" class="text-button muted-button" type="button">清空</button></div>
+            <p id="file-hint" class="helper-text" hidden></p>
+            <p id="demo-notice" class="inline-notice" hidden>当前是合成测试音频，并非真实歌曲；下述内容不代表作品评价。</p>
+            <div class="auto-review-setting"><label for="auto-review"><input id="auto-review" type="checkbox" checked aria-describedby="auto-review-scope auto-review-status"><strong>基础分析后自动云评</strong></label><p id="auto-review-scope" class="helper-text">开启即允许在你点击分析后，使用已保存配置发送最多 4 段、合计 96 秒音频，可能产生费用。仅限当前主动分析的歌曲，不批量扫描曲库。</p><p id="auto-review-status" class="helper-text" role="status" aria-live="polite">正在检查已保存配置…</p></div>
+            <div class="analysis-action-row"><button id="analyze-button" class="button button-primary" type="button" disabled>开始基础分析</button><p>先做本机信号分析<br><span>自动云评是否执行见上方状态</span></p></div>
+            <div id="task-state" class="task-state" data-tone="neutral" aria-busy="false">
+              <div class="status-line"><span id="status-dot" class="status-dot" aria-hidden="true"></span><p id="task-message" role="status" aria-live="polite" aria-atomic="true">选择音频，或用合成演示音频开始。</p><span id="progress-value" class="progress-value" hidden>0%</span></div>
+              <progress id="task-progress" max="100" value="0" aria-label="任务处理进度" hidden></progress><button id="resume-poll" class="text-button" type="button" hidden>恢复状态查询（不重新提交）</button>
+            </div>
+          </section>
+          <section class="card library-card" aria-labelledby="library-title">
+            <div class="section-heading"><div><p class="eyebrow">YOUR LISTENING NOTEBOOK</p><h2 id="library-title">留一首歌，下次接着听</h2></div><button id="library-refresh" class="text-button" type="button">刷新列表</button></div>
+            <p class="helper-text">在练习室点击“保存学习项目”，才会将音频、已有分轨和笔记保留在本机。重启后可继续，不重新云评。</p>
+            <div id="library-list" class="library-list"></div><p id="library-status" class="helper-text" role="status" aria-live="polite">正在读取本机项目…</p>
+          </section>
+          <section class="card overview-card" aria-labelledby="overview-title">
+            <p class="eyebrow">THE BIG PICTURE</p><h2 id="overview-title">这次可以从哪里听起？</h2>
+            <p id="song-overview" class="overview-lead">先完成本地分析，再到听辨练习室选一个问题。云端评价可选，不必先配置密钥。</p>
+            <p id="overview-source" class="helper-text"></p>
+            <ul id="local-summary" class="plain-list overview-summary"></ul>
+            <div class="overview-actions"><button class="button button-primary" type="button" data-open-view="study">开始听辨练习室 →</button><button class="text-button" type="button" data-open-view="evidence">查看原始证据</button></div>
+            <p class="helper-text">模型文字不是已核实的答案；本地指标不能确认主旋律、乐器或主副歌。</p>
+          </section>
+        </div>
+
+        <div id="panel-study" class="view-panel" role="tabpanel" aria-labelledby="tab-study" tabindex="0" hidden>
+          <section class="card study-card" aria-labelledby="study-title">
+            <p class="eyebrow">THE LISTENING ROOM</p><h2 id="study-title">先听见差别，再给它一个名字。</h2>
+            <p class="section-description study-description">每次用几分钟，弄懂一个关系。选两段，拆开听，留下你自己的判断。</p>
+            <p id="study-empty" class="compact-empty">先在歌曲总览分析一首歌。概念卡可以直接阅读，不需要云端配置。</p>
+            <div class="study-topics" role="group" aria-label="学习主题">
+              <button type="button" data-topic="melody" aria-pressed="true"><span>01</span>旋律与重复</button>
+              <button type="button" data-topic="structure" aria-pressed="false"><span>02</span>段落与张力</button>
+              <button type="button" data-topic="groove" aria-pressed="false"><span>03</span>律动与曲风</button>
+            </div>
+            <div id="learning-lab" class="learning-lab">
+              <div class="lab-question"><span class="lab-step">01 / 找一组对照</span><h3 id="lab-question">这两句，哪里一样，哪里不一样？</h3><p id="lab-cue" class="helper-text"></p></div>
+              <div id="lab-map" class="lab-map" role="group" aria-label="本地声学分段，仅用于选择回听入口"></div>
+              <p class="helper-text">时间线是声学分段，不是主副歌标注。点击一段可填入 A 或 B；也可直接修改秒数。</p>
+              <div class="lab-assignment" role="group" aria-label="时间线填入位置"><span>下一段填入</span><button type="button" data-lab-slot="a" aria-pressed="true">A</button><button type="button" data-lab-slot="b" aria-pressed="false">B</button></div>
+              <div class="lab-clips">
+                <fieldset class="lab-clip"><legend>A / 先听这一句</legend><div class="lab-range"><label>开始（秒）<input id="lab-a-start" type="number" min="0" step="0.1" value="0"></label><span>—</span><label>结束（秒）<input id="lab-a-end" type="number" min="0" step="0.1" value="0"></label></div><div class="lab-clip-actions"><button id="lab-play-a" class="button button-secondary" type="button" disabled>试听 A</button><button type="button" class="text-button" data-lab-capture="a">从当前位置取 8 秒</button></div></fieldset>
+                <fieldset class="lab-clip"><legend>B / 再听这一句</legend><div class="lab-range"><label>开始（秒）<input id="lab-b-start" type="number" min="0" step="0.1" value="0"></label><span>—</span><label>结束（秒）<input id="lab-b-end" type="number" min="0" step="0.1" value="0"></label></div><div class="lab-clip-actions"><button id="lab-play-b" class="button button-secondary" type="button" disabled>试听 B</button><button type="button" class="text-button" data-lab-capture="b">从当前位置取 8 秒</button></div></fieldset>
+              </div>
+              <div class="lab-transport"><button id="lab-play-pair" class="button button-primary" type="button" disabled>依次听 A → B</button><button id="lab-stop" class="button button-quiet" type="button">暂停</button><label for="lab-loop"><input id="lab-loop" type="checkbox">循环对照</label><label for="lab-speed">速度 <select id="lab-speed"><option value="1">1× 原速</option><option value="0.85">0.85×</option><option value="0.7">0.7×</option></select></label></div>
+              <p id="lab-play-status" class="helper-text" role="status" aria-live="polite">播放使用右侧共用回听台。减速保留音高，但会改变音色。</p>
+              <div class="lab-section"><div class="lab-section-heading"><div><span class="lab-step">02 / 拆开听</span><h3>是哪个声部带来了变化？</h3></div><button id="lab-separate" class="button button-secondary button-small" type="button" disabled>生成四分轨</button></div>
+                <div id="lab-tracks" class="lab-tracks" role="group" aria-label="独听声部"><button data-lab-track="mix" type="button" aria-pressed="true">混音</button><button data-lab-track="vocals" type="button" aria-pressed="false" disabled>人声</button><button data-lab-track="drums" type="button" aria-pressed="false" disabled>鼓</button><button data-lab-track="bass" type="button" aria-pressed="false" disabled>贝斯</button><button data-lab-track="other" type="button" aria-pressed="false" disabled>其他伴奏</button></div>
+                <p id="lab-separation-status" class="helper-text" role="status" aria-live="polite">本机预训练模型，按需运行，不上传音频。</p><button id="lab-separation-refresh" type="button" class="text-button" hidden>恢复分轨状态查询</button>
+                <p class="helper-text">分轨可能串音，不是录音棚原轨；“其他”仍混合多种乐器。四轨由上传原音频生成，混音回听则是单声道分析副本，不用于音质比较。切换保持位置并暂停，再点试听；保存四轨约占81 MiB/分钟。</p>
+              </div>
+              <div class="lab-section lab-notebook"><span class="lab-step">03 / 先写下，再核对</span><h3>先不看解释，你听到了什么？</h3><div id="lab-checklist" class="lab-checklist"></div><label for="lab-notes" class="lab-note-label">我的听辨笔记</label><textarea id="lab-notes" rows="4" maxlength="10000" placeholder="例如：两句开头像是相同的节奏，B 的句尾更长。是不是同一旋律，还不确定。"></textarea><div class="lab-note-actions"><button id="lab-reveal" class="button button-secondary button-small" type="button" aria-expanded="false" aria-controls="lab-reference">查看概念与模型线索</button><button id="lab-save" class="button button-primary button-small" type="button" disabled>保存学习项目</button><button id="lab-export" class="text-button" type="button" disabled>导出笔记</button></div><p id="lab-save-status" class="helper-text" role="status" aria-live="polite">笔记尚未保存。显式保存会连同音频保留在本机，不发送云端。</p></div>
+            </div>
+            <div id="lab-reference" hidden><div class="lab-section-heading lab-reference-heading"><div><span class="lab-step">REFERENCE / 回听后再读</span><h3>概念是参照，不是本曲的标准答案</h3></div></div><div id="lab-theory" class="lab-theory"></div><details class="lab-model-details"><summary>本曲模型线索与已有精读</summary><div id="study-topic-content"></div></details></div>
+          </section>
+          <section id="lab-lesson" class="card" aria-labelledby="lesson-title" hidden>
+            <div class="section-heading"><div><p class="eyebrow">MOMENT BY MOMENT</p><h2 id="lesson-title">片段精读</h2></div><span id="lesson-source" class="label">等待片段</span></div>
+            <p id="lesson-note" class="helper-text"></p>
+            <label for="lesson-select" class="lesson-select-label">选择一个回听片段</label><select id="lesson-select" disabled></select>
+            <div id="lesson-content" class="lesson-content"></div>
+          </section>
+        </div>
+
+        <div id="panel-evidence" class="view-panel" role="tabpanel" aria-labelledby="tab-evidence" tabindex="0" hidden>
+          <section class="card" aria-labelledby="metrics-title">
+            <div class="section-heading"><h2 id="metrics-title" tabindex="-1">本地信号与模型标签</h2><span class="label local-label">可核查线索</span></div>
+            <p class="section-description">节拍、调性均为候选；音高来自混音谱峰，不是主旋律转写。</p>
+            <div id="metrics-empty" class="empty-state"><h3>等待第一份分析</h3><p>完成基础分析后，这里显示数值与曲线。</p></div>
+            <div id="metrics-content" hidden>
+              <dl id="metrics-grid" class="metrics-grid"></dl>
+              <div class="signal-charts" aria-label="可定位的信号曲线"><div id="energy-chart" class="signal-chart"></div><div id="pitch-chart" class="signal-chart"></div></div>
+              <p id="chart-help" class="helper-text">曲线点击可定位；方向键移动 5 秒，Home / End 跳转首尾。缺测处断线，不补全音高。</p>
+              <details id="warnings-section" class="warning-note" hidden><summary>信号分析的限制</summary><ul id="warnings-list" class="plain-list"></ul></details>
+              <section class="tag-section" aria-labelledby="tags-title"><div class="subsection-heading"><h3 id="tags-title">模型标签证据</h3><span id="tags-status" class="label">未提供</span></div>
+                <p class="helper-text">未校准模型分数，不是概率或已确认的曲风。</p><p id="tags-message" class="helper-text"></p><div id="tags-labels" class="tag-labels"></div>
+                <details id="tags-details" class="observation-details" hidden><summary>模型来源、分段标签与局限</summary><p id="tags-provenance" class="helper-text"></p><div id="tags-segments"></div><ul id="tags-limitations" class="plain-list"></ul></details>
+              </section>
+            </div>
+          </section>
+          <section class="card" aria-labelledby="evidence-title">
+            <div class="section-heading"><h2 id="evidence-title">按时间段核对</h2><span id="segments-count" class="meta-label">尚无片段</span></div>
+            <p id="segments-empty" class="compact-empty">分析完成后显示时间段证据；声学分段不等于主歌或副歌。</p>
+            <div id="segments-content" hidden>
+              <div id="segment-timeline" class="segment-timeline" role="group" aria-label="片段时间线"></div>
+              <details id="segment-insights" class="segment-insights"><summary>段间数值速览与对照建议</summary>
+                <div id="segment-insight-grid" class="insight-grid"></div><div id="segment-comparisons" class="comparison-block" hidden><h3>对照建议（未听辨）</h3><ol id="segment-comparison-list" class="comparison-list"></ol></div>
+              </details>
+              <div class="subsection-heading evidence-detail-heading"><h3>证据明细</h3><span id="segment-detail-hint" class="meta-label"></span></div>
+              <div id="segment-list" class="segment-list"></div>
+              <nav id="segment-pager" class="segment-pager" aria-label="证据分页" hidden><button id="segment-prev" class="button button-quiet button-small" type="button">上一页</button><span id="segment-page-status" class="pager-status" role="status" aria-live="polite"></span><button id="segment-next" class="button button-quiet button-small" type="button">下一页</button></nav>
+            </div>
+          </section>
+          <details class="card review-card"><summary id="review-title">云端评价原文与覆盖范围</summary>
+            <div id="review-empty" class="review-empty"><p>尚未生成云端评价，不会用本地数值编造听觉结论。</p></div>
+            <div id="review-content" hidden><p id="review-provenance" class="helper-text"></p><p id="review-summary" class="review-summary"></p>
+              <div class="coverage-section"><h3>实际采样覆盖</h3><div id="coverage-list" class="coverage-list"></div><p class="helper-text">未覆盖区间不能据此下结论。</p></div>
+              <div class="result-subsection"><h3>评价与证据</h3><div id="review-dimensions"></div></div>
+              <div class="result-subsection"><h3>可回听时刻</h3><div id="review-moments"></div></div>
+              <div class="review-limitations"><h3>评价的边界</h3><ul id="review-limitations" class="plain-list"></ul></div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <aside class="side-column" aria-label="共用播放器与可选云评">
+        <section class="card shared-player" aria-labelledby="segments-title">
+          <div class="section-heading"><h2 id="segments-title" tabindex="-1">回听台</h2><span class="label local-label">三个视图共用</span></div>
+          <p id="player-filename" class="player-filename">尚未选择音频</p>
+          <div class="player-heading"><span class="helper-text">切换页签不中断播放</span><span id="playback-time" class="time-readout">00:00 / --:--</span></div>
+          <audio id="audio-player" controls preload="metadata" aria-label="当前音频播放器"></audio>
+          <p id="playback-message" class="helper-text" role="status" aria-live="polite">选择文件后可播放。</p>
+          <div class="preview-controls" role="group" aria-label="片段试听控制"><p id="preview-status" role="status" aria-live="polite">选择一个片段，到段尾自动暂停。</p><div class="preview-actions"><button id="stop-preview" class="button button-secondary button-small" type="button" disabled>停止试听</button><label for="loop-preview"><input id="loop-preview" type="checkbox" disabled>循环该段</label></div></div>
+          <details class="player-tools"><summary>波形定位与成分试听</summary>
+            <div class="track-row"><label for="audio-track">播放源</label><select id="audio-track" aria-describedby="separation-note" disabled><option value="mix">混音</option><option value="harmonic" disabled>谐波成分</option><option value="percussive" disabled>打击成分</option></select></div>
+            <p id="separation-note" class="helper-text">HPSS 不是人声／伴奏分离。云评针对混音；切换成分音轨只用于辅助回听。</p><p id="separation-status" class="helper-text">分析后显示可用音轨。</p>
+            <details id="separation-details" class="observation-details" hidden><summary>拆分方法与局限</summary><p id="separation-method" class="helper-text"></p><ul id="separation-limitations" class="plain-list"></ul></details>
+            <div class="waveform-shell"><canvas id="waveform" width="960" height="132" role="slider" tabindex="-1" aria-label="波形时间定位" aria-describedby="waveform-help" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="尚无波形" aria-disabled="true">分析后显示振幅波形。</canvas><div id="waveform-empty" class="waveform-empty">分析后显示声音的起伏</div></div>
+            <div class="waveform-axis" aria-hidden="true"><span>00:00</span><span id="waveform-middle">--:--</span><span id="waveform-end">--:--</span></div><p id="waveform-help" class="helper-text">归一化振幅，非频谱。方向键移动 5 秒，Home / End 跳转首尾。定位、换音轨或切到后台会结束片段试听。</p>
+          </details>
+        </section>
+        <details id="cloud-panel" class="card cloud-card">
+          <summary id="cloud-title">可选云端听辨 <span class="label">需授权</span></summary>
+          <p class="helper-text">歌曲总览中开启“自动云评”后，新歌基础分析完成会自动提交一次；也可关闭自动模式，在此授权后手动评价。失败不自动重试。</p>
+          <div class="sampling-plan" aria-labelledby="sampling-title"><h3 id="sampling-title">计划发送的混音片段</h3><p id="sampling-summary" class="helper-text">先完成基础分析。</p><div id="sampling-ranges" class="coverage-list"></div><p class="helper-text">计划不表示已发送；评价后的 coverage 才是实际覆盖区间。</p></div>
+          <details id="cloud-config" class="cloud-config"><summary><span>配置云端服务</span><span class="details-indicator" aria-hidden="true">＋</span></summary><div class="config-fields">
+            <label for="provider">服务提供方</label><select id="provider"><option value="qwen" selected>Qwen-Omni</option><option value="gemini">Gemini</option><option value="openai">OpenAI 兼容</option></select>
+            <label for="api-key">API Key <span class="field-note">可保存到 Windows</span></label><input id="api-key" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="输入你的 API Key" aria-describedby="key-privacy">
+            <label for="model">模型名称</label><input id="model" type="text" value="qwen3.8-omni-flash" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="model-help"><p id="model-help" class="helper-text">请填写实际服务商提供且已授权的音频模型名称。</p>
+            <div id="base-url-field" class="field-group"><label for="base-url">Base URL</label><input id="base-url" type="url" value="" placeholder="订阅平台的兼容 Base URL" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="base-url-help" required><p id="base-url-help" class="helper-text">仅支持公网 HTTPS，不含 /chat/completions。密钥与音频将发送至此，请仅填写可信地址。修改地址会清空密钥并取消授权；不会根据密钥猜测地址。</p></div>
+            <p id="qwen-help" class="helper-text">Qwen 仅生成文字，最多 4 段、合计 96 秒采样合并为一条 WAV，保留原曲时间映射。拼接接缝不是真实过渡，不声称准确扒谱。</p>
+            <div class="credential-actions"><button id="save-profile" class="button button-secondary button-small" type="button" disabled>保存配置与密钥</button><button id="restore-profile" class="text-button" type="button" hidden>恢复已保存配置</button><button id="forget-profile" class="text-button muted-button" type="button" hidden>删除已保存密钥</button></div>
+            <p id="profile-status" class="helper-text" role="status" aria-live="polite">正在检查 Windows 保存状态…</p><p id="key-privacy" class="privacy-note">保存到当前 Windows 用户凭据管理器；同账户程序可能访问。密钥不回填页面，不写入浏览器存储或报告，只允许在原服务地址使用。保存不会发送音频或调用付费接口；单次输入在提交后清空。</p>
+          </div></details>
+          <label class="consent-row" for="consent"><input id="consent" type="checkbox"><span>手动提交授权：我同意发送<strong>最多 4 段、每段 24 秒</strong>音频，可能产生费用；<strong>只评价采样片段</strong>。</span></label>
+          <button id="review-button" class="button button-secondary full-width" type="button" disabled>评价采样片段 ↗</button><p id="review-requirements" class="helper-text">先完成基础分析，再配置并授权。</p><p id="review-error" class="error-note" role="alert" hidden></p>
+        </details>
+      </aside>
+    </div>
+    <footer class="page-footer"><span>SongScope / 听见结构</span><span class="footer-actions"><span>解释可以存疑，回听应当具体。</span><button id="stop-service" class="text-button footer-button" type="button">停止本机服务</button></span></footer>
+    <p id="export-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  </main>
+  <noscript><div class="noscript-notice">此工作台需要启用 JavaScript 才能上传、分析与回听音频。</div></noscript>
+</body>
+</html>

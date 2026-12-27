@@ -1,0 +1,15 @@
+.venv/
+.venv-runtime/
+.venv-separation/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+artifacts/
+models/*.onnx
+models/*.part
+models/demucs/*.th
+models/demucs/*.ckpt
+models/demucs/*.pt
+.env
+.env.*
+GITHUB_PUBLISH_GUIDE.md

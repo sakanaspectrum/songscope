@@ -1,0 +1,200 @@
+window.SONGSCOPE_THEORY = Object.freeze([
+  {
+    id: "motif",
+    topic: "melody",
+    title: "动机：认得出的短想法",
+    definition: "动机是可辨认的短小音乐想法，常靠特定节奏、音高关系或两者结合形成，并在后文重复或变化。",
+    listen: "只跟随主旋律，留意一个短节奏或音型是否再次出现。",
+    pitfall: "动机没有固定音符数；不是每个短片段都承担动机作用，也不等于整段副歌。",
+    exercise: "自选一小段旋律，哼出你认为最有辨识度的片段，记下再次听到它的位置。",
+    sourceTitle: "SUNY Potsdam — Musical Terms and Concepts（melody）",
+    sourceUrl: "https://www.potsdam.edu/academics/Crane/MusicTheory/Musical-Terms-and-Concepts"
+  },
+  {
+    id: "melodic-contour",
+    topic: "melody",
+    title: "旋律轮廓：高低的走向",
+    definition: "旋律轮廓是音高随时间上行、下行或保持的整体形状；不必先认出每个音名，也能描述它。",
+    listen: "跟着同一条旋律，用手势比出音高上升、下降或停留。",
+    pitfall: "声音变响不等于音高上升；不要把伴奏的高音误当成主旋律。",
+    exercise: "听完一句后画一条高低曲线，再听一次，只修改你不确定的转折处。",
+    sourceTitle: "SUNY Potsdam — Musical Terms and Concepts（contour）",
+    sourceUrl: "https://www.potsdam.edu/academics/Crane/MusicTheory/Musical-Terms-and-Concepts"
+  },
+  {
+    id: "steps-and-leaps",
+    topic: "melody",
+    title: "级进与跳进",
+    definition: "级进是相邻音级间的二度移动；跳进跨过相邻音级，音程大于二度。旋律常把两者与同音重复混合使用。",
+    listen: "沿着主旋律找一处逐步移动和一处明显跨越高低的地方。",
+    pitfall: "级进不只指半音；唱得快不等于跳进，连续同音也不是级进。",
+    exercise: "轻声唱“哆来咪”和“哆咪嗦”，比较两种移动，再描述一段熟悉旋律的主要走法。",
+    sourceTitle: "SUNY Potsdam — Musical Terms and Concepts（conjunct / disjunct）",
+    sourceUrl: "https://www.potsdam.edu/academics/Crane/MusicTheory/Musical-Terms-and-Concepts"
+  },
+  {
+    id: "musical-phrase",
+    topic: "melody",
+    title: "乐句：音乐的一句话",
+    definition: "乐句是听起来相对完整、有一定收束的音乐单位；旋律、节奏、和声和歌词都可能帮助形成句界。",
+    listen: "听一段演唱，留意旋律停顿或落定的位置，并核对伴奏是否也形成收束。",
+    pitfall: "一次换气或一行歌词不必等于一个乐句；乐句也不必固定四小节。",
+    exercise: "在自选片段中标出两处可能的句界，并各写下一条听觉依据，允许保留不同划分。",
+    sourceTitle: "Open Music Theory — Form in pop/rock music: Formal containers and module structures",
+    sourceUrl: "https://openmusictheory.github.io/popRockForm-containers"
+  },
+  {
+    id: "melodic-range",
+    topic: "melody",
+    title: "音域：最低到最高",
+    definition: "一段旋律的音域是它最低音到最高音的跨度；它描述覆盖多宽，而不是整体处在多高的位置。",
+    listen: "比较两句旋律各自的最高点与最低点，听哪句跨度更大。",
+    pitfall: "整体唱高不一定扩大音域；歌曲音域也不能直接代表歌手的全部可唱范围。",
+    exercise: "在舒适音区哼一小句，用手势标出最高与最低的位置，写下跨度宽窄的主观判断。",
+    sourceTitle: "SUNY Potsdam — Musical Terms and Concepts（range）",
+    sourceUrl: "https://www.potsdam.edu/academics/Crane/MusicTheory/Musical-Terms-and-Concepts"
+  },
+  {
+    id: "melodic-variation",
+    topic: "melody",
+    title: "旋律变化：相似而不相同",
+    definition: "旋律变化保留原有想法的可辨认特征，同时调整部分音高、节奏或结尾，让再次出现的材料既熟悉又有差别。",
+    listen: "比较两句相似旋律的开头与结尾，找出一个保留处和一个改变处。",
+    pitfall: "只换歌词不一定改变旋律；完全不同的旋律也不能仅因相邻出现就称为变体。",
+    exercise: "给自己哼出的短句换一个结尾，再说明你保留了什么、改变了什么。",
+    sourceTitle: "Open Music Theory — Form in pop/rock music: Formal containers and module structures（Two-part）",
+    sourceUrl: "https://openmusictheory.github.io/popRockForm-containers"
+  },
+  {
+    id: "repetition-contrast-return",
+    topic: "structure",
+    title: "重复、对比与回归",
+    definition: "重复让熟悉材料再次出现，对比引入明显差异，回归则在不同材料之后重新带回先前材料；回归可以带有变化。",
+    listen: "听连续几个段落，关注熟悉旋律是接着重复，还是在别的材料之后回来。",
+    pitfall: "这里的 A、B 只是材料标签，不自动等于主歌、副歌；音色相同也不代表材料相同。",
+    exercise: "用 A、B 和 A′记录自选片段的相似与不同，并写明你按旋律还是其他特征分组。",
+    sourceTitle: "SUNY Potsdam — Musical Terms and Concepts（musical forms）",
+    sourceUrl: "https://www.potsdam.edu/academics/Crane/MusicTheory/Musical-Terms-and-Concepts"
+  },
+  {
+    id: "musical-texture",
+    topic: "structure",
+    title: "织体：声部怎样共处",
+    definition: "织体描述同时发声的音乐线条及其关系，例如单独一条旋律、旋律配伴奏，或多条相对独立的旋律交织。",
+    listen: "先跟主旋律，再留意其他声部是在支撑它，还是有自己的旋律走向。",
+    pitfall: "乐器多不必然是复调；多件乐器同奏一条旋律，不等于多条独立旋律。",
+    exercise: "给一段音乐画出“主旋律、低音、和声、节奏”等可听层次，并标记听不清的层。",
+    sourceTitle: "SUNY Potsdam — Musical Terms and Concepts（texture）",
+    sourceUrl: "https://www.potsdam.edu/academics/Crane/MusicTheory/Musical-Terms-and-Concepts"
+  },
+  {
+    id: "section-transition",
+    topic: "structure",
+    title: "过渡：为下一段做准备",
+    definition: "过渡是连接前后材料、引导下一段到来的过程，可借助节奏、和声、音区或声部变化建立期待，不一定独立成段。",
+    listen: "听新段落到来前的几拍，留意鼓花、声部增减或持续音是否起到引导作用。",
+    pitfall: "鼓花不一定标志换段；过渡不等于桥段，也不必一律渐强。",
+    exercise: "选一处段落交接，分别记录交接前后的一个变化，再描述它怎样影响你的期待。",
+    sourceTitle: "Open Music Theory — Form in pop/rock music: Formal functions",
+    sourceUrl: "https://openmusictheory.github.io/popRockForm-functions"
+  },
+  {
+    id: "section-function",
+    topic: "structure",
+    title: "段落功能：不只看名称",
+    definition: "段落功能指它在全曲中的作用；主歌常展开内容，副歌常集中呈现反复的核心材料，预副歌常为副歌积累期待。",
+    listen: "比较再次出现的段落，核对歌词是否变化、核心旋律是否保留，以及前后如何衔接。",
+    pitfall: "最响的一段未必是副歌；并非每首歌都具备主歌、预副歌和副歌的完整组合。",
+    exercise: "给自选歌曲的两个段落暂定功能标签，各记一条支持依据和一处不确定性。",
+    sourceTitle: "Open Music Theory — Form in pop/rock music: Formal functions",
+    sourceUrl: "https://openmusictheory.github.io/popRockForm-functions"
+  },
+  {
+    id: "sense-of-closure",
+    topic: "structure",
+    title: "终止感：像句号还是逗号",
+    definition: "终止感是音乐到达暂时或最终落点的感觉，可能由旋律、节奏和和声共同形成；听感收束不等同于某一种和声终止式。",
+    listen: "比较两句的末尾，听哪处更像可以停下，哪处仍期待后续。",
+    pitfall: "休止或淡出不自动等于和声终止；没有辨认和声时，不急着命名具体终止式。",
+    exercise: "给两处句尾分别写“较收束、较开放或不确定”，并说明你依据的是哪种声音变化。",
+    sourceTitle: "Open Music Theory — Form in pop/rock music: Formal containers and module structures（Four-part）",
+    sourceUrl: "https://openmusictheory.github.io/popRockForm-containers"
+  },
+  {
+    id: "section-boundary",
+    topic: "structure",
+    title: "段落边界：多找一条线索",
+    definition: "段落边界是较大音乐单位交接的位置，常由旋律、歌词、配器、力度或和声等多种变化共同提示。",
+    listen: "在疑似换段处，除了音量变化，再找旋律或配器上的另一条线索。",
+    pitfall: "单个音效、短暂静音或一次和弦更换，不足以单独证明进入了新段落。",
+    exercise: "记录一处可能的换段时间和两条听觉线索；若只有一条，就保留为待确认。",
+    sourceTitle: "Open Music Theory — Form in pop/rock music: Formal containers and module structures（Module）",
+    sourceUrl: "https://openmusictheory.github.io/popRockForm-containers"
+  },
+  {
+    id: "beat-meter-tempo",
+    topic: "groove",
+    title: "拍点、节拍与速度",
+    definition: "拍点是可跟随的基本脉冲，节拍组织拍的周期性分组与强弱关系，速度描述拍点推进的快慢；它们与音符多少是不同维度。",
+    listen: "先轻拍稳定脉冲，再听这些拍是否形成反复的分组，不跟着每个歌词音节加快。",
+    pitfall: "音符变密不一定加速；同一音乐可能听成半速或倍速，单靠拍手不能确定唯一拍号。",
+    exercise: "用同样快慢各拍两轮三拍组与四拍组，比较分组变化，并描述速度是否改变。",
+    sourceTitle: "SUNY Potsdam — Musical Terms and Concepts（rhythm / tempo）",
+    sourceUrl: "https://www.potsdam.edu/academics/Crane/MusicTheory/Musical-Terms-and-Concepts"
+  },
+  {
+    id: "rhythmic-accent",
+    topic: "groove",
+    title: "重音：哪里被突出",
+    definition: "重音是某个声音相对周围更突出的效果，可通过力度、时值或音高等形成；实际听到的重音不必落在节拍的强位置。",
+    listen: "保持均匀拍手，听突出的人声音节或鼓点落在拍上，还是两拍之间。",
+    pitfall: "最响的鼓点不一定是第一拍；表演上的重音与节拍中的强弱位置不能混为一谈。",
+    exercise: "匀速数四拍，分别突出第一拍和第二拍，比较感觉，保持拍点间隔不变。",
+    sourceTitle: "Open Music Theory — Syncopation in pop/rock music",
+    sourceUrl: "https://openmusictheory.github.io/syncopation.html"
+  },
+  {
+    id: "syncopation",
+    topic: "groove",
+    title: "切分：与预期重拍错开",
+    definition: "切分使强调或节奏重心落在原本较弱的拍位，和稳定节拍形成错位；弱位起音并延续跨过强位是常见方式。",
+    listen: "一边轻拍脉冲，一边听旋律是否在两次拍手之间起音，并跨过下一拍持续。",
+    pitfall: "并非每个拍间音都是切分；要结合强调、持续和上下文，而不是只看有没有弱位起音。",
+    exercise: "脚轻点均匀四拍，口中先在拍上发短音，再试在两拍之间发音并延长，比较两种感觉。",
+    sourceTitle: "Open Music Theory — Syncopation in pop/rock music",
+    sourceUrl: "https://openmusictheory.github.io/syncopation.html"
+  },
+  {
+    id: "beat-subdivision",
+    topic: "groove",
+    title: "细分：一拍里面的格子",
+    definition: "细分把一拍分成更小的时间单位；每拍二等分与三等分是常见组织方式，细分还可继续，却不必改变基本拍速。",
+    listen: "跟住较慢的拍点，听踩镲或伴奏在每拍内部形成两个还是三个较均匀的小脉冲。",
+    pitfall: "听到三个音不等于三等分；3+3+2 的不等分组也不能直接当作均匀三连音。",
+    exercise: "手保持同样拍速，每拍依次念两个、三个等长音节，体验细分改变而大拍不变。",
+    sourceTitle: "Open Music Theory — Meter and time signatures",
+    sourceUrl: "https://openmusictheory.github.io/meter.html"
+  },
+  {
+    id: "drums-and-bass",
+    topic: "groove",
+    title: "鼓与贝斯：对齐也能互补",
+    definition: "鼓与贝斯共同组织低频和节奏支撑；它们可以在关键起音上对齐，也可以错开、留空或填补彼此的空间。",
+    listen: "先听底鼓的短促冲击，再追踪有音高走向的贝斯，比较两者何时一起起音。",
+    pitfall: "配合紧密不等于每个音都重合；低频混音可能让两者难以分辨，不要强行判断。",
+    exercise: "反复听两小节，用两行点号分别记底鼓和贝斯的大致起音，圈出重合处，模糊处留空。",
+    sourceTitle: "Efa Etoroma / Soundfly — Rhythm Section Essentials Workshop: Locking in with Bass and Drums",
+    sourceUrl: "https://flypaper.soundfly.com/write/rhythm-section-locking-in-with-bass-and-drums/"
+  },
+  {
+    id: "musical-style-cues",
+    topic: "groove",
+    title: "曲风：多个线索一起看",
+    definition: "曲风是对一组音乐惯例的概括，常涉及节奏、音色、配器、旋律、和声及表达方式；单一鼓型或速度不能独自决定风格。",
+    listen: "比较两段音乐时，分别关注节奏组织和音色配器，听相似之处是否只出现在一个维度。",
+    pitfall: "同一手法可跨曲风使用，混合风格也很常见；听觉线索不能替代文化与历史背景。",
+    exercise: "选两首熟悉的歌，各记节奏、音色、配器的一条观察，先比较差异，不急着贴曲风标签。",
+    sourceTitle: "SUNY Potsdam — Musical Terms and Concepts（Historical periods, musical styles and principal genres）",
+    sourceUrl: "https://www.potsdam.edu/academics/Crane/MusicTheory/Musical-Terms-and-Concepts"
+  }
+]);
